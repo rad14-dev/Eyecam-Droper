@@ -1,0 +1,12 @@
+[package]
+name = "eyecam-droper"
+version = "0.1.0"
+edition = "2021"
+description = "Headless front-camera color dropper logic in Rust with GTK4 UI styling"
+
+[features]
+default = ["ui"]
+ui = ["dep:gtk4"]
+
+[dependencies]
+gtk4 = { version = "0.9", optional = true }

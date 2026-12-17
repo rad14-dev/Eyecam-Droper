@@ -1,0 +1,233 @@
+/* Eyecam Droper — GTK4 Dark Minimalist Styling */
+
+window.eyecam-window {
+    background-color: #121518;
+    color: #f1f5f9;
+    font-family: "Inter", "Cantarell", "Segoe UI", sans-serif;
+}
+
+.app-container {
+    padding: 24px;
+}
+
+.header-bar {
+    background-color: #191d22;
+    border: 1px solid #2b323b;
+    border-radius: 16px;
+    padding: 14px 18px;
+}
+
+.app-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #f8fafc;
+}
+
+.app-subtitle {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+/* Indicator lamp ("Kamera Depan Hidup Beserta Indikator Lampu") */
+.lamp-pill {
+    background-color: #111418;
+    border: 1px solid #2b323b;
+    border-radius: 999px;
+    padding: 6px 14px;
+}
+
+.lamp-dot {
+    min-width: 12px;
+    min-height: 12px;
+    border-radius: 999px;
+    transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.lamp-off {
+    background-color: #475569;
+    box-shadow: none;
+}
+
+.lamp-ready {
+    background-color: #38bdf8;
+    box-shadow: 0 0 10px alpha(#38bdf8, 0.75);
+}
+
+.lamp-scanning {
+    background-color: #f59e0b;
+    box-shadow: 0 0 12px alpha(#f59e0b, 0.85);
+}
+
+.lamp-locked {
+    background-color: #22c55e;
+    box-shadow: 0 0 12px alpha(#22c55e, 0.85);
+}
+
+.lamp-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #e2e8f0;
+}
+
+/* Headless sensor status banner (no mirror/camera preview) */
+.sensor-banner {
+    background-color: #161a1f;
+    border: 1px dashed #334155;
+    border-radius: 16px;
+    padding: 16px 20px;
+}
+
+.sensor-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #e2e8f0;
+}
+
+.sensor-hint {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+progressbar.scan-progress trough {
+    min-height: 6px;
+    border-radius: 999px;
+    background-color: #242a32;
+}
+
+progressbar.scan-progress progress {
+    min-height: 6px;
+    border-radius: 999px;
+    background-color: #38bdf8;
+}
+
+/* Main "Warna Dipetakan" Card */
+.mapped-card {
+    background-color: #181c21;
+    border: 1px solid #2e3640;
+    border-radius: 22px;
+    padding: 24px;
+}
+
+.section-caption {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: #94a3b8;
+}
+
+.color-swatch {
+    min-width: 56px;
+    min-height: 56px;
+    border-radius: 14px;
+    border: 2px solid #334155;
+    background-color: #262c34;
+}
+
+.hex-value {
+    font-family: "JetBrains Mono", "Cascadia Code", monospace;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #f8fafc;
+}
+
+button.copy-button {
+    background-image: none;
+    background-color: #232931;
+    color: #e2e8f0;
+    border: 1px solid #3b4554;
+    border-radius: 10px;
+    padding: 8px 16px;
+    font-weight: 600;
+}
+
+button.copy-button:hover {
+    background-color: #2d3540;
+    border-color: #64748b;
+}
+
+/* 4-column Color Space Breakdown (1. RGB, 3. CMYK, 4. HSL, 5. LAB) */
+.space-card {
+    background-color: #13171b;
+    border: 1px solid #262d36;
+    border-radius: 14px;
+    padding: 14px;
+}
+
+.space-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #f8fafc;
+    margin-bottom: 6px;
+}
+
+.channel-label {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.channel-value {
+    font-family: "JetBrains Mono", "Cascadia Code", monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: #e2e8f0;
+}
+
+/* Action & Decision Buttons ("Tambah Warna ?" -> Ya / Selesai) */
+button.primary-action {
+    background-image: none;
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-weight: 700;
+}
+
+button.primary-action:hover {
+    background-color: #3b82f6;
+}
+
+button.primary-action:disabled {
+    background-color: #1e293b;
+    color: #64748b;
+}
+
+button.secondary-action {
+    background-image: none;
+    background-color: #232931;
+    color: #e2e8f0;
+    border: 1px solid #36404d;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-weight: 600;
+}
+
+button.secondary-action:hover {
+    background-color: #2d3540;
+}
+
+button.finish-action {
+    background-image: none;
+    background-color: #1f2937;
+    color: #cbd5e1;
+    border: 1px solid #374151;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-weight: 600;
+}
+
+button.finish-action:hover {
+    background-color: #374151;
+    color: #ffffff;
+}
+
+.palette-chip {
+    background-color: #191d22;
+    border: 1px solid #2e3640;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-family: "JetBrains Mono", "Cascadia Code", monospace;
+    font-size: 11px;
+    color: #cbd5e1;
+}
