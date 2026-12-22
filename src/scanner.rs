@@ -1,5 +1,8 @@
 use std::collections::VecDeque;
 use std::fmt;
+use std::fs;
+use std::path::Path;
+use std::process::Command;
 
 use crate::color::{ColorMapping, Lab, Rgb};
 
@@ -470,6 +473,179 @@ impl FrontCameraBackend for SimulatedFrontCamera {
             self.frame_height,
             self.target_color,
         ))
+    }
+}
+
+/// Detects the first V4L2 video capture device node on Linux (preferring `index == 0`
+/// to skip metadata nodes like `/dev/video1`).
+pub fn detect_front_camera_device() -> Option<String> {
+    let sys_v4l = Path::new("/sys/class/video4linux");
+    if let Ok(entries) = fs::read_dir(sys_v4l) {
+        let mut candidates: Vec<(String, bool)> = Vec::new();
+        for entry in entries.flatten() {
+            let name = entry.file_name().to_string_lossy().into_owned();
+            if !name.starts_with("video") {
+                continue;
+            }
+            let dev_path = format!("/dev/{name}");
+            if !Path::new(&dev_path).exists() {
+                continue;
+            }
+            let is_primary_capture = fs::read_to_string(entry.path().join("index"))
+                .map(|s| s.trim() == "0")
+                .unwrap_or(true);
+            candidates.push((dev_path, is_primary_capture));
+        }
+        candidates.sort_by(|a, b| a.0.cmp(&b.0));
+        if let Some((path, _)) = candidates.iter().find(|(_, primary)| *primary) {
+            return Some(path.clone());
+        }
+        if let Some((path, _)) = candidates.first() {
+            return Some(path.clone());
+        }
+    }
+
+    (0..16)
+        .map(|i| format!("/dev/video{i}"))
+        .find(|p| Path::new(p).exists())
+}
+
+/// Real Linux front-camera backend using V4L2 via `ffmpeg` in headless mode.
+/// Captures raw RGB frames directly over stdout with zero camera preview/mirror window.
+#[derive(Debug)]
+pub struct V4l2FrontCamera {
+    device_path: Option<String>,
+    active: bool,
+    lamp: IndicatorLamp,
+    frame_width: usize,
+    frame_height: usize,
+    warmup_frames: usize,
+}
+
+impl V4l2FrontCamera {
+    pub fn auto_detect() -> Self {
+        Self {
+            device_path: detect_front_camera_device(),
+            active: false,
+            lamp: IndicatorLamp::Off,
+            frame_width: 64,
+            frame_height: 48,
+            warmup_frames: 12,
+        }
+    }
+
+    pub fn with_device(device_path: impl Into<String>) -> Self {
+        Self {
+            device_path: Some(device_path.into()),
+            active: false,
+            lamp: IndicatorLamp::Off,
+            frame_width: 64,
+            frame_height: 48,
+            warmup_frames: 12,
+        }
+    }
+
+    pub fn device_path(&self) -> Option<&str> {
+        self.device_path.as_deref()
+    }
+
+    fn run_ffmpeg_capture(
+        &self,
+        dev: &str,
+        use_preferred_size: bool,
+    ) -> Result<std::process::Output, ScannerError> {
+        let mut cmd = Command::new("ffmpeg");
+        cmd.args(["-nostdin", "-loglevel", "error", "-f", "v4l2"]);
+        if use_preferred_size {
+            cmd.args(["-video_size", "320x240"]);
+        }
+        cmd.args([
+            "-i",
+            dev,
+            "-frames:v",
+            &self.warmup_frames.max(1).to_string(),
+            "-vf",
+            &format!("scale={}:{}", self.frame_width, self.frame_height),
+            "-f",
+            "rawvideo",
+            "-pix_fmt",
+            "rgb24",
+            "pipe:1",
+        ]);
+        cmd.output().map_err(|err| {
+            ScannerError::HardwareFailure(format!("Gagal menjalankan ffmpeg: {err}"))
+        })
+    }
+}
+
+impl FrontCameraBackend for V4l2FrontCamera {
+    fn start_headless(&mut self) -> Result<(), ScannerError> {
+        if self.device_path.is_none() {
+            self.device_path = detect_front_camera_device();
+        }
+        let dev = self.device_path.as_deref().ok_or_else(|| {
+            ScannerError::HardwareFailure("Tidak ditemukan kamera depan (/dev/video*)".to_string())
+        })?;
+        if !Path::new(dev).exists() {
+            return Err(ScannerError::HardwareFailure(format!(
+                "Perangkat kamera {dev} tidak ditemukan"
+            )));
+        }
+        self.active = true;
+        Ok(())
+    }
+
+    fn stop(&mut self) -> Result<(), ScannerError> {
+        self.active = false;
+        Ok(())
+    }
+
+    fn set_indicator_lamp(&mut self, lamp: IndicatorLamp) {
+        self.lamp = lamp;
+    }
+
+    fn read_frame(&mut self) -> Result<FrameBuffer, ScannerError> {
+        if !self.active {
+            return Err(ScannerError::CameraNotActive);
+        }
+        let dev = self.device_path.as_deref().ok_or_else(|| {
+            ScannerError::HardwareFailure("Perangkat kamera belum ditentukan".to_string())
+        })?;
+
+        let mut output = self.run_ffmpeg_capture(dev, true)?;
+        if !output.status.success() {
+            let stderr_first = String::from_utf8_lossy(&output.stderr).to_lowercase();
+            let is_hard_error =
+                stderr_first.contains("busy") || stderr_first.contains("permission denied");
+            if !is_hard_error {
+                // Retry without forcing video_size for webcams that reject 320x240.
+                output = self.run_ffmpeg_capture(dev, false)?;
+            }
+        }
+
+        if !output.status.success() {
+            let stderr = String::from_utf8_lossy(&output.stderr).trim().to_string();
+            let detail = if stderr.is_empty() {
+                format!("exit code {:?}", output.status.code())
+            } else {
+                stderr
+            };
+            return Err(ScannerError::HardwareFailure(format!(
+                "Gagal membaca kamera {dev}: {detail}"
+            )));
+        }
+
+        let frame_bytes = self.frame_width * self.frame_height * PixelFormat::Rgb8.bytes_per_pixel();
+        let complete_frames = output.stdout.len() / frame_bytes;
+        if complete_frames == 0 {
+            return Err(ScannerError::HardwareFailure(
+                "Kamera tidak mengembalikan frame gambar".to_string(),
+            ));
+        }
+
+        let start = (complete_frames - 1) * frame_bytes;
+        let data = output.stdout[start..start + frame_bytes].to_vec();
+        FrameBuffer::new(self.frame_width, self.frame_height, PixelFormat::Rgb8, data)
     }
 }
 

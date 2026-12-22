@@ -1,233 +1,445 @@
-/* Eyecam Droper — GTK4 Dark Minimalist Styling */
+/* Eye Dropper Cam — Clean GTK4 Styling matching wireframe */
 
 window.eyecam-window {
-    background-color: #121518;
-    color: #f1f5f9;
-    font-family: "Inter", "Cantarell", "Segoe UI", sans-serif;
+    background-color: #ffffff;
+    color: #111827;
+    font-family: "Inter", "Cantarell", "Noto Sans", sans-serif;
 }
 
-.app-container {
-    padding: 24px;
+/* Native GTK4 HeaderBar */
+headerbar.eyecam-headerbar {
+    background-color: #d9dbde;
+    border-bottom: 1px solid #c4c7cc;
+    box-shadow: none;
+    min-height: 48px;
+    padding: 4px 10px;
 }
 
-.header-bar {
-    background-color: #191d22;
-    border: 1px solid #2b323b;
-    border-radius: 16px;
-    padding: 14px 18px;
-}
-
-.app-title {
-    font-size: 18px;
+.header-title {
+    font-size: 15px;
     font-weight: 700;
-    color: #f8fafc;
+    color: #111827;
 }
 
-.app-subtitle {
+/* Eyedropper & Headless Camera Tool Buttons */
+button.tool-pill-btn {
+    background-image: none;
+    background-color: alpha(#ffffff, 0.78);
+    border: 1px solid #b8bcc4;
+    border-radius: 999px;
+    padding: 4px 10px;
+    min-height: 28px;
+    color: #1f2937;
     font-size: 12px;
-    color: #94a3b8;
-}
-
-/* Indicator lamp ("Kamera Depan Hidup Beserta Indikator Lampu") */
-.lamp-pill {
-    background-color: #111418;
-    border: 1px solid #2b323b;
-    border-radius: 999px;
-    padding: 6px 14px;
-}
-
-.lamp-dot {
-    min-width: 12px;
-    min-height: 12px;
-    border-radius: 999px;
-    transition: background-color 200ms ease, box-shadow 200ms ease;
-}
-
-.lamp-off {
-    background-color: #475569;
+    font-weight: 600;
     box-shadow: none;
 }
 
+button.tool-pill-btn:hover {
+    background-color: #ffffff;
+    border-color: #8f96a3;
+}
+
+button.tool-pill-btn:disabled {
+    opacity: 0.6;
+}
+
+headerbar.eyecam-headerbar.fill-light-header {
+    background-color: #ffffff;
+    border-bottom-color: #ffffff;
+}
+
+.lamp-dot {
+    min-width: 9px;
+    min-height: 9px;
+    border-radius: 999px;
+}
+
+.lamp-off {
+    background-color: #6b7280;
+}
+
 .lamp-ready {
-    background-color: #38bdf8;
-    box-shadow: 0 0 10px alpha(#38bdf8, 0.75);
+    background-color: #0ea5e9;
 }
 
 .lamp-scanning {
-    background-color: #f59e0b;
-    box-shadow: 0 0 12px alpha(#f59e0b, 0.85);
+    background-color: #ffffff;
+    border: 1.5px solid #9ca3af;
+    box-shadow: 0 0 8px alpha(#ffffff, 0.95);
 }
 
 .lamp-locked {
-    background-color: #22c55e;
-    box-shadow: 0 0 12px alpha(#22c55e, 0.85);
+    background-color: #16a34a;
 }
 
-.lamp-label {
-    font-size: 12px;
-    font-weight: 600;
-    color: #e2e8f0;
+/* Pure White Fill-Light Overlay for Laptop Front Camera */
+.fill-light-overlay {
+    background-color: #ffffff;
 }
 
-/* Headless sensor status banner (no mirror/camera preview) */
-.sensor-banner {
-    background-color: #161a1f;
-    border: 1px dashed #334155;
+.fill-light-panel {
+    background-color: #f3f4f6;
+    border: 1px solid #e5e7eb;
     border-radius: 16px;
-    padding: 16px 20px;
+    padding: 14px 18px;
+    margin: 0 24px 28px 24px;
+    box-shadow: 0 4px 16px alpha(#000000, 0.06);
 }
 
-.sensor-title {
+.fill-light-title {
     font-size: 14px;
-    font-weight: 600;
-    color: #e2e8f0;
-}
-
-.sensor-hint {
-    font-size: 12px;
-    color: #94a3b8;
-}
-
-progressbar.scan-progress trough {
-    min-height: 6px;
-    border-radius: 999px;
-    background-color: #242a32;
-}
-
-progressbar.scan-progress progress {
-    min-height: 6px;
-    border-radius: 999px;
-    background-color: #38bdf8;
-}
-
-/* Main "Warna Dipetakan" Card */
-.mapped-card {
-    background-color: #181c21;
-    border: 1px solid #2e3640;
-    border-radius: 22px;
-    padding: 24px;
-}
-
-.section-caption {
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    color: #94a3b8;
-}
-
-.color-swatch {
-    min-width: 56px;
-    min-height: 56px;
-    border-radius: 14px;
-    border: 2px solid #334155;
-    background-color: #262c34;
-}
-
-.hex-value {
-    font-family: "JetBrains Mono", "Cascadia Code", monospace;
-    font-size: 34px;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    color: #f8fafc;
-}
-
-button.copy-button {
-    background-image: none;
-    background-color: #232931;
-    color: #e2e8f0;
-    border: 1px solid #3b4554;
-    border-radius: 10px;
-    padding: 8px 16px;
-    font-weight: 600;
-}
-
-button.copy-button:hover {
-    background-color: #2d3540;
-    border-color: #64748b;
-}
-
-/* 4-column Color Space Breakdown (1. RGB, 3. CMYK, 4. HSL, 5. LAB) */
-.space-card {
-    background-color: #13171b;
-    border: 1px solid #262d36;
-    border-radius: 14px;
-    padding: 14px;
-}
-
-.space-title {
-    font-size: 13px;
     font-weight: 700;
-    color: #f8fafc;
-    margin-bottom: 6px;
+    color: #111827;
 }
 
-.channel-label {
+.fill-light-hint {
     font-size: 12px;
-    color: #94a3b8;
+    color: #4b5563;
 }
 
-.channel-value {
-    font-family: "JetBrains Mono", "Cascadia Code", monospace;
-    font-size: 12px;
-    font-weight: 600;
-    color: #e2e8f0;
+progressbar.fill-light-progress trough {
+    min-height: 5px;
+    border-radius: 999px;
+    background-color: #d1d5db;
 }
 
-/* Action & Decision Buttons ("Tambah Warna ?" -> Ya / Selesai) */
-button.primary-action {
+progressbar.fill-light-progress progress {
+    min-height: 5px;
+    border-radius: 999px;
+    background-color: #3498db;
+}
+
+button.fill-light-action-btn {
     background-image: none;
-    background-color: #2563eb;
+    background-color: #3498db;
     color: #ffffff;
     border: none;
-    border-radius: 12px;
-    padding: 10px 18px;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: none;
+}
+
+button.fill-light-action-btn:hover {
+    background-color: #2980b9;
+}
+
+button.fill-light-action-btn:disabled {
+    background-color: #93c5fd;
+}
+
+button.fill-light-cancel-btn {
+    background-image: none;
+    background-color: #e5e7eb;
+    color: #374151;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: none;
+}
+
+button.fill-light-cancel-btn:hover {
+    background-color: #d1d5db;
+}
+
+/* Blue Pill Export Button (MenuButton) */
+menubutton.export-menu-btn > button {
+    background-image: none;
+    background-color: #3498db;
+    color: #ffffff;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: none;
+}
+
+menubutton.export-menu-btn > button:hover {
+    background-color: #2980b9;
+}
+
+menubutton.export-menu-btn > button:active {
+    background-color: #1f6fa5;
+}
+
+/* Export Popover Menu */
+popover.export-popover > contents {
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 14px;
+    padding: 8px;
+    box-shadow: 0 8px 24px alpha(#000000, 0.14);
+}
+
+.popover-heading {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #6b7280;
+    padding: 4px 10px 6px 10px;
+}
+
+button.export-format-btn {
+    background-image: none;
+    background-color: transparent;
+    border: none;
+    border-radius: 9px;
+    padding: 8px 10px;
+    color: #111827;
+}
+
+button.export-format-btn:hover {
+    background-color: #eff6ff;
+}
+
+.export-ext-badge {
+    background-color: #e0f2fe;
+    color: #0369a1;
+    border-radius: 6px;
+    padding: 3px 7px;
+    font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+    font-size: 11px;
+    font-weight: 700;
+    min-width: 44px;
+}
+
+.export-format-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.export-format-desc {
+    font-size: 11px;
+    color: #6b7280;
+}
+
+/* Hero Color Display Area */
+#color-hero {
+    min-height: 220px;
+    padding: 28px 24px;
+    transition: background-color 140ms ease;
+}
+
+.hero-color-name {
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+}
+
+.hero-hex-label {
+    font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+    font-size: 40px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+button.copy-icon-btn {
+    background-image: none;
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    min-width: 42px;
+    min-height: 42px;
+    padding: 6px;
+    box-shadow: none;
+}
+
+button.copy-icon-btn:hover {
+    background-color: alpha(#000000, 0.12);
+}
+
+button.copy-icon-btn:active {
+    background-color: alpha(#000000, 0.22);
+}
+
+/* Swatch Palette Strip */
+.swatch-strip {
+    background-color: #e2e2e4;
+    border-top: 1px solid alpha(#000000, 0.06);
+    border-bottom: 1px solid #d4d4d8;
+    padding: 12px 16px;
+}
+
+.swatch-scroller {
+    background-color: transparent;
+}
+
+button.swatch-tile {
+    background-image: none;
+    min-width: 50px;
+    min-height: 50px;
+    border-radius: 3px;
+    border: 3px solid transparent;
+    padding: 0;
+    box-shadow: 0 1px 2px alpha(#000000, 0.12);
+}
+
+button.swatch-tile:hover {
+    opacity: 0.92;
+}
+
+button.swatch-tile.swatch-active {
+    border-color: #3498db;
+}
+
+button.add-swatch-btn {
+    background-image: none;
+    background-color: transparent;
+    border: 2px dashed transparent;
+    border-radius: 6px;
+    min-width: 48px;
+    min-height: 48px;
+    color: #111827;
+    box-shadow: none;
+}
+
+button.add-swatch-btn:hover {
+    background-color: alpha(#000000, 0.08);
+    border-color: #9ca3af;
+}
+
+/* Bottom Color Space Panel */
+.editor-panel {
+    background-color: #ffffff;
+    padding: 16px 18px 18px 12px;
+}
+
+.space-tabs {
+    min-width: 72px;
+    margin-right: 10px;
+}
+
+button.space-tab-btn {
+    background-image: none;
+    background-color: transparent;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 8px;
+    color: #374151;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: none;
+}
+
+button.space-tab-btn:hover {
+    background-color: #f3f4f6;
+}
+
+button.space-tab-btn.tab-active {
+    color: #111827;
     font-weight: 700;
 }
 
-button.primary-action:hover {
-    background-color: #3b82f6;
+button.space-tab-btn.tab-active label {
+    border-bottom: 2px solid #111827;
+    padding-bottom: 2px;
 }
 
-button.primary-action:disabled {
-    background-color: #1e293b;
-    color: #64748b;
+/* Vertical Slider & Value Cards */
+.channel-card {
+    background-color: #e2e2e4;
+    border-radius: 8px;
+    padding: 12px 6px 10px 6px;
+    min-height: 170px;
 }
 
-button.secondary-action {
-    background-image: none;
-    background-color: #232931;
-    color: #e2e8f0;
-    border: 1px solid #36404d;
-    border-radius: 12px;
-    padding: 10px 18px;
-    font-weight: 600;
+.channel-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1f2937;
 }
 
-button.secondary-action:hover {
-    background-color: #2d3540;
+scale.channel-scale {
+    padding: 4px 0;
 }
 
-button.finish-action {
-    background-image: none;
-    background-color: #1f2937;
-    color: #cbd5e1;
-    border: 1px solid #374151;
-    border-radius: 12px;
-    padding: 10px 18px;
-    font-weight: 600;
-}
-
-button.finish-action:hover {
-    background-color: #374151;
-    color: #ffffff;
-}
-
-.palette-chip {
-    background-color: #191d22;
-    border: 1px solid #2e3640;
+scale.channel-scale trough {
+    min-width: 8px;
     border-radius: 999px;
-    padding: 4px 10px;
-    font-family: "JetBrains Mono", "Cascadia Code", monospace;
-    font-size: 11px;
-    color: #cbd5e1;
+    background-color: #c7c9ce;
+}
+
+scale.channel-scale slider {
+    min-width: 18px;
+    min-height: 18px;
+    margin: -5px;
+    border-radius: 999px;
+    background-color: #ffffff;
+    border: 2px solid #4b5563;
+    box-shadow: 0 1px 3px alpha(#000000, 0.25);
+}
+
+scale.track-red highlight {
+    background-color: #ef4444;
+    border-radius: 999px;
+}
+
+scale.track-green highlight {
+    background-color: #22c55e;
+    border-radius: 999px;
+}
+
+scale.track-blue highlight {
+    background-color: #3b82f6;
+    border-radius: 999px;
+}
+
+scale.track-cyan highlight {
+    background-color: #06b6d4;
+    border-radius: 999px;
+}
+
+scale.track-magenta highlight {
+    background-color: #ec4899;
+    border-radius: 999px;
+}
+
+scale.track-yellow highlight {
+    background-color: #eab308;
+    border-radius: 999px;
+}
+
+scale.track-black highlight {
+    background-color: #1f2937;
+    border-radius: 999px;
+}
+
+scale.track-neutral highlight {
+    background-color: #3498db;
+    border-radius: 999px;
+}
+
+entry.channel-value-entry {
+    background-image: none;
+    background-color: #f9fafb;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    padding: 3px 4px;
+    min-height: 26px;
+    font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: #111827;
+}
+
+entry.channel-value-entry:focus-within {
+    border-color: #3498db;
+}
+
+/* Floating Toast Notification */
+.toast-pill {
+    background-color: alpha(#111827, 0.90);
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 14px alpha(#000000, 0.25);
 }
